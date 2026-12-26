@@ -5,10 +5,10 @@ dependencies they actually need:
 
 | Module | Artifact | Description |
 | :--- | :--- | :--- |
-| **Core** | `org.esncy.omnia.library:omnia-core` | Compose-free platform utilities: DataStore, Ktor base, API error models, and in-app updates. |
-| **Auth** | `org.esncy.omnia.library:omnia-auth` | OAuth 2.0 + PKCE (`S256`) flow, `TokenViewModel`, `AuthLauncher`, and Bearer auto-refresh. |
-| **UI** | `org.esncy.omnia.library:omnia-ui` | Material 3 theme, navigation rail, account popup, bento status widgets, and form controls. |
-| **Camera** | `org.esncy.omnia.library:omnia-camera` | Live camera preview, permission handling, torch toggle, and MLKit barcode/QR scanning. |
+| **Core** | `org.esncy.omnia.library:omnia-core` | Compose-free platform utilities: `PreferencesStore`, Ktor base, API error models, and in-app updates. (Android, iOS, `wasmJs`) |
+| **Auth** | `org.esncy.omnia.library:omnia-auth` | OAuth 2.0 + PKCE (`S256`) flow, `TokenViewModel`, `AuthLauncher`, and Bearer auto-refresh. (Android, iOS, `wasmJs`) |
+| **UI** | `org.esncy.omnia.library:omnia-ui` | Material 3 theme, navigation rail, account popup, bento status widgets, and form controls. (Android, iOS, `wasmJs`) |
+| **Camera** | `org.esncy.omnia.library:omnia-camera` | Live camera preview, permission handling, torch toggle, and MLKit barcode/QR scanning. (Android, iOS) |
 
 ## 📋 Requirements
 
@@ -19,6 +19,7 @@ Before adding Omnia KMP Library, ensure your project meets the following require
 * **JDK**: `11` or higher
 * **Android**: `minSdk 26`+, `compileSdk 37`
 * **iOS**: `15.5`+ (`iosArm64`)
+* **Web**: `wasmJs` (`browser()`, excluding `:omnia-camera`)
 
 ## 🛠 Adding Dependencies
 
@@ -31,10 +32,10 @@ Add the GitHub Packages repository in `settings.gradle.kts`, then declare only t
 // build.gradle.kts
 sourceSets {
     commonMain.dependencies {
-        implementation("org.esncy.omnia.library:omnia-core:0.1.0")
-        implementation("org.esncy.omnia.library:omnia-auth:0.1.0")
-        implementation("org.esncy.omnia.library:omnia-ui:0.1.0")
-        implementation("org.esncy.omnia.library:omnia-camera:0.1.0")
+        implementation("org.esncy.omnia.library:omnia-core:0.2.0")
+        implementation("org.esncy.omnia.library:omnia-auth:0.2.0")
+        implementation("org.esncy.omnia.library:omnia-ui:0.2.0")
+        implementation("org.esncy.omnia.library:omnia-camera:0.2.0")
     }
 }
 ```
@@ -54,8 +55,8 @@ Gradle automatically substitutes `org.esncy.omnia.library:omnia-*` dependencies 
 
 ### Android
 
-1. **Initialize `ContextProvider`** once in your `Application.onCreate()` before accessing DataStore or platform
-   services:
+1. **Initialize `ContextProvider`** once in your `Application.onCreate()` before accessing `PreferencesStore` or
+   platform services:
 
 ```kotlin
 class MyApplication : Application() {
@@ -81,7 +82,15 @@ class MyApplication : Application() {
 > `:omnia-camera` declares `MLKitBarcodeScanning` via Kotlin's `swiftPMDependencies`. Consuming apps that do not
 > depend on `:omnia-camera` do not pull in any SwiftPM camera dependencies.
 
+### Web (`wasmJs`)
+
+1. **Storage:** `createPreferencesStore(name)` automatically uses browser `localStorage` — no initialization step is
+   required.
+2. **OAuth Popup Callback:** If using `:omnia-auth`, host a small same-origin callback HTML page at your web
+   `redirectUri` that forwards the `code` query parameter back to `window.opener` via `postMessage` (see the
+   [Auth Module](Auth-Module) guide).
+
 ## 🚀 Next Steps
 
-Head over to the [Core Module](Core-Module) guide to set up Preferences DataStore, Ktor networking, and in-app update
+Head over to the [Core Module](Core-Module) guide to set up `PreferencesStore`, Ktor networking, and in-app update
 checks.

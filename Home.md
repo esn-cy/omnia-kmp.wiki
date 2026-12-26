@@ -6,8 +6,9 @@
 Welcome to the documentation for **Omnia KMP Library**, a modular Kotlin Multiplatform and Compose Multiplatform library
 developed for ESN Cyprus.
 
-Omnia KMP Library provides shared Android and iOS building blocks like platform storage, Ktor networking, OAuth 2.0 +
-PKCE authentication, a Material 3 UI design system, in-app update checking, and MLKit barcode/QR scanning.
+Omnia KMP Library provides shared Android, iOS, and Web (`wasmJs`) building blocks like platform storage, Ktor
+networking, OAuth 2.0 + PKCE authentication, a Material 3 UI design system, in-app update checking, and mobile MLKit
+barcode/QR scanning.
 
 ## 🚀 Getting Started
 
@@ -19,7 +20,7 @@ If you are integrating Omnia KMP Library into a Kotlin Multiplatform project for
 
 Explore each module's usage patterns and code examples:
 
-* [Core Module (`:omnia-core`)](Core-Module): Platform Preferences DataStore, Ktor base client, standard API error envelopes, and in-app updates.
+* [Core Module (`:omnia-core`)](Core-Module): Cross-platform `PreferencesStore`, Ktor base client, standard API error envelopes, and in-app updates.
 * [Auth Module (`:omnia-auth`)](Auth-Module): OAuth 2.0 Authorization Code + PKCE (`S256`) with native crypto, `TokenViewModel`, `AuthLauncher`, and Bearer auto-refresh.
 * [UI Module (`:omnia-ui`)](UI-Module): `OmniaAppTheme`, `OmniaNavigationRail`, `AccountRailItem`, `StepProgressIndicator`, `StatusIcons`, `StatusRows`, and reusable controls.
 * [Camera Module (`:omnia-camera`)](Camera-Module): Cross-platform camera permissions, torch control, and live MLKit barcode/QR scanning.

@@ -1,26 +1,42 @@
 # Core Module (`:omnia-core`)
 
-`:omnia-core` is the Compose-free foundation shared across all Omnia KMP modules. It provides platform-backed
-Preferences DataStore, base Ktor networking, standard API error models, and multiplatform app update checking.
+`:omnia-core` is the Compose-free foundation shared across all Omnia KMP modules. It provides a cross-platform
+`PreferencesStore`, base Ktor networking, standard API error models, and multiplatform app update checking.
 
-## Preferences DataStore
+## Preferences Store (`PreferencesStore`)
 
-Create a platform-backed `DataStore<Preferences>` by passing your app's preferences file name:
+Create a platform-backed `PreferencesStore` by passing your app's preferences file name / storage namespace:
 
 ```kotlin
-val dataStore = createPreferencesDataStore("app_settings.preferences_pb")
+val preferencesStore = createPreferencesStore("app_settings.preferences_pb")
+
+val KEY_DOMAIN = stringPreferenceKey("localSectionDomain")
+val KEY_ONBOARDING = booleanPreferenceKey("onboardingCompleted")
+
+// Observe reactively:
+val domainFlow = preferencesStore.data.map { prefs -> prefs[KEY_DOMAIN] }
+
+// Edit atomically:
+preferencesStore.edit { prefs ->
+    prefs[KEY_DOMAIN] = "example.esncy.org"
+    prefs[KEY_ONBOARDING] = true
+}
 ```
+
+Available typed key helpers: `stringPreferenceKey`, `intPreferenceKey`, `booleanPreferenceKey`, and
+`stringSetPreferenceKey`.
 
 > [!IMPORTANT]
 > On Android, call `ContextProvider.init(this)` in your `Application.onCreate()` before calling
-> `createPreferencesDataStore(...)`.
+> `createPreferencesStore(...)`.
 
-On iOS, the file is automatically stored inside the app's `NSDocumentDirectory`.
+* **Android & iOS:** Backed by AndroidX DataStore (stored inside `filesDir` on Android and `NSDocumentDirectory` on iOS).
+* **Web (`wasmJs`):** Backed by `localStorage` with keys prefixed by `"$name:"`.
 
 ## Base Networking & Error Envelopes
 
-`:omnia-core` provides a platform Ktor engine (`httpEngine` — `Android` on Android, `Darwin` on iOS), a lenient shared
-`omniaJson` serializer, and `createPublicHttpClient()` for unauthenticated requests:
+`:omnia-core` provides a platform Ktor engine (`httpEngine` — `Android` on Android, `Darwin` on iOS, `Js` on `wasmJs`),
+a lenient shared `omniaJson` serializer, and `createPublicHttpClient()` for unauthenticated requests:
 
 ```kotlin
 val publicClient = createPublicHttpClient()
@@ -39,7 +55,8 @@ val message = envelope.error.message // Human-readable message
 
 ## In-App Updates (`UpdateViewModel`)
 
-`UpdateViewModel` wraps Google Play In-App Updates on Android and the iTunes App Store lookup API on iOS:
+`UpdateViewModel` wraps Google Play In-App Updates on Android, the iTunes App Store lookup API on iOS, and a no-op on
+`wasmJs` (where `isUpdateAvailable` is always `false`):
 
 ```kotlin
 val updateState by updateViewModel.state.collectAsState()
@@ -54,7 +71,8 @@ updateViewModel.startUpdateFlow(platformContext)
 ```
 
 <!-- api-ref
-omnia-core:org.esncy.omnia.library.core.platform.createPreferencesDataStore() | Creates a platform-backed Preferences DataStore
+omnia-core:org.esncy.omnia.library.core.platform.PreferencesStore | Cross-platform reactive key-value preferences store
+omnia-core:org.esncy.omnia.library.core.platform.createPreferencesStore() | Creates a platform-backed PreferencesStore
 omnia-core:org.esncy.omnia.library.core.network.PublicHttpClient | Unauthenticated Ktor HTTP client wrapper
 omnia-core:org.esncy.omnia.library.core.network.OmniaErrorEnvelope | Standard API error envelope model
 omnia-core:org.esncy.omnia.library.core.exceptions.ConfigurationException | Exception for missing required app settings

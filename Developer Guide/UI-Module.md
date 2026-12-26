@@ -69,7 +69,7 @@ status objects:
 * **`DropdownSelector`**: Material 3 exposed dropdown with a smooth top-to-bottom vertical reveal.
 * **`TextToggle` & `BooleanTextToggle`**: Segmented single-select text toggles with animated selection tints.
 * **`QRCodeImage`**: Renders any string payload as a square QR code using `qrcode-kotlin` and Coil.
-* **`getPlatformContext()`**: Returns the current Android `Activity`/`Context` (or `null` on iOS) inside Compose.
+* **`getPlatformContext()`**: Returns the current Android `Activity`/`Context` (or `null` on iOS and `wasmJs`) inside Compose.
 
 <!-- api-ref
 omnia-ui:org.esncy.omnia.library.ui.theme.OmniaAppTheme() | Root Material 3 theme with ContrastLevel and StatusColorScheme
