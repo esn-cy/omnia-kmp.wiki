@@ -24,6 +24,7 @@ Explore each module's usage patterns and code examples:
 * [Auth Module (`:omnia-auth`)](Auth-Module): OAuth 2.0 Authorization Code + PKCE (`S256`) with native crypto, `TokenViewModel`, `AuthLauncher`, and Bearer auto-refresh.
 * [UI Module (`:omnia-ui`)](UI-Module): `OmniaAppTheme`, `OmniaNavigationRail`, `AccountRailItem`, `StepProgressIndicator`, `StatusIcons`, `StatusRows`, and reusable controls.
 * [Camera Module (`:omnia-camera`)](Camera-Module): Cross-platform camera permissions, torch control, and live MLKit barcode/QR scanning.
+* [Firebase Module (`:omnia-firebase`)](Firebase-Module): Cross-platform Firebase Analytics, Crashlytics, and Performance Monitoring.
 
 ## 🆘 Support
 

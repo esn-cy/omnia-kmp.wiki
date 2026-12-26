@@ -9,6 +9,7 @@ dependencies they actually need:
 | **Auth** | `org.esncy.omnia.library:omnia-auth` | OAuth 2.0 + PKCE (`S256`) flow, `TokenViewModel`, `AuthLauncher`, and Bearer auto-refresh. (Android, iOS, `wasmJs`) |
 | **UI** | `org.esncy.omnia.library:omnia-ui` | Material 3 theme, navigation rail, account popup, bento status widgets, and form controls. (Android, iOS, `wasmJs`) |
 | **Camera** | `org.esncy.omnia.library:omnia-camera` | Live camera preview, permission handling, torch toggle, and MLKit barcode/QR scanning. (Android, iOS) |
+| **Firebase** | `org.esncy.omnia.library:omnia-firebase` | Firebase Analytics, Crashlytics, and Performance Monitoring wrapper. (Android, iOS, `wasmJs`) |
 
 ## 📋 Requirements
 
@@ -36,6 +37,7 @@ sourceSets {
         implementation("org.esncy.omnia.library:omnia-auth:0.2.0")
         implementation("org.esncy.omnia.library:omnia-ui:0.2.0")
         implementation("org.esncy.omnia.library:omnia-camera:0.2.0")
+        implementation("org.esncy.omnia.library:omnia-firebase:0.2.0")
     }
 }
 ```
